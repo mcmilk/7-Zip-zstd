@@ -12,7 +12,7 @@ jobs:
         include:
           - arch: x64
             is_arm: false
-            runner: ubuntu-latest
+            runner: ubuntu-24.04
           - arch: arm64
             is_arm: true
             runner: ubuntu-26.04-arm
@@ -41,6 +41,12 @@ jobs:
     - name: Test with gcc binary
       run: |
         Z7_PATH="CPP/build-gcc/7z" tclsh tests/7z-test.tcl -verbose tsem
+    - name: Check that the x64 binaries need only baseline x86-64
+      if: ${{ !matrix.is_arm }}
+      run: |
+        for f in CPP/build-gcc/* CPP/build-clang/*; do
+          if readelf -n "$f" | grep -q 'x86-64-v3'; then echo "::error::$f requires x86-64-v3"; exit 1; fi
+        done
     - name: Upload Build Artifacts (gcc)
       uses: actions/upload-artifact@v6
       with:
