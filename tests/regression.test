@@ -33,11 +33,31 @@ testConstraint freeMem9G [expr {[apply {{} {
 	}}] >= 8.5*1024*1024
 }]
 
+testConstraint py_testtar [expr {[set Z7_PY_TESTTAR_PATH [apply {{path} {
+		# from python directory (if it is available in root of projects in same dir as 7z):
+		set p [file dirname [file dirname [file dirname $path]]]
+		set p [file join $p "python/Lib/test/archivetestdata/testtar.tar"]
+		if {[file exists $p]} {
+			return $p
+		}
+		# try to obtain it from GH:
+		set p [file join $path/py/testtar.tar]
+		if {[file exists $p]} {
+			return $p
+		}
+		file mkdir [file dirname $p]
+		if {![catch {exec curl -fsSL -o $p "https://raw.githubusercontent.com/python/cpython/main/Lib/test/archivetestdata/testtar.tar"}]} {
+			return $p
+		}
+		return ""
+	}} $Z7_REGR_TEST_DIR]] ne ""
+}]
+
 test regression--test-all {7z regression test for with previous versions compressed files, test with checksum} {
 	variable Z7_REGR_TEST_DIR
 	variable Z7_PWD
 	set ret {}
-	foreach p [lsort -dictionary [glob -directory $Z7_REGR_TEST_DIR *.*]] {
+	foreach p [lsort -dictionary [glob -types f -directory $Z7_REGR_TEST_DIR *.*]] {
 		set fn [file tail $p]
 		set opt {}
 		if {[string match xenc-* $fn]} { # encrypted with password
@@ -173,6 +193,15 @@ test regression--test-brotli-st-within-7z {7z regression test for with previous 
 	set ret 1
 } 1
 
+test regression--test-tar-sparse-seq {7z test GNU sparse file (bug #599)} -constraints py_testtar -body {
+	variable Z7_PY_TESTTAR_PATH
+	7z t -scrcSHA256 -- $Z7_PY_TESTTAR_PATH
+	assertLogged "Everything is Ok"
+	7z t -ttar -scrcSHA256 -si < $Z7_PY_TESTTAR_PATH
+	assertLogged "Everything is Ok"
+	set ret 1
+} -result 1
+
 set tmpdir [file join [temporaryDirectory] 7z-test-[format %x-%lx [pid] [clock microseconds]]]
 file mkdir $tmpdir
 
@@ -196,7 +225,7 @@ test regression--list-tech-info {7z regression test for with previous versions c
 	variable Z7_REGR_TEST_DIR
 	variable Z7_PWD
 	set ret {}
-	foreach p [lsort -dictionary [glob -directory $Z7_REGR_TEST_DIR *.*]] {
+	foreach p [lsort -dictionary [glob -types f -directory $Z7_REGR_TEST_DIR *.*]] {
 		set opt {}
 		if {[string match xenc-* [file tail $p]]} { # encrypted with password
 			set opt -p$Z7_PWD
@@ -257,7 +286,7 @@ test regression--decompress {7z regression test for with previous versions compr
 	set ret {}
 	set regr_arc_data(txt) "TEST\n[string repeat { } 999990]\nEND."
 	set regr_arc_data(sol) "$regr_arc_data(txt)1234\n[string repeat { } 99990]\n5678"
-	foreach p [lsort -dictionary [glob -directory $Z7_REGR_TEST_DIR *.*]] {
+	foreach p [lsort -dictionary [glob -types f -directory $Z7_REGR_TEST_DIR *.*]] {
 		set fn [file tail $p]
 		set opt {}
 		if {[string match xenc-* $fn]} { # encrypted with password
