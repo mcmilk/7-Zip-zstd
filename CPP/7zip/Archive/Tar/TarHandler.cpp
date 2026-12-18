@@ -720,6 +720,80 @@ Z7_COM7F_IMF(CHandler::GetProperty(UInt32 index, PROPID propID, PROPVARIANT *val
 }
 
 
+/*
+  Sparse item in sequential mode (OpenSeq): there is no _items vector there,
+  so GetStream(index) can't be used. CSparseSeqStream expands the data of
+  the current item from the sequential stream: the stored data blocks
+  follow each other in the order of their offsets (as in CSparseStream).
+*/
+Z7_CLASS_IMP_COM_1(
+  CSparseSeqStream
+  , ISequentialInStream
+)
+  UInt64 _virtPos;
+  unsigned _blockIndex;
+  CMyComPtr<ISequentialInStream> _stream;
+  const CItemEx *_item;
+public:
+  void Init(ISequentialInStream *stream, const CItemEx *item)
+  {
+    _stream = stream;
+    _item = item;
+    _virtPos = 0;
+    _blockIndex = 0;
+  }
+};
+
+Z7_COM7F_IMF(CSparseSeqStream::Read(void *data, UInt32 size, UInt32 *processedSize))
+{
+  if (processedSize)
+    *processedSize = 0;
+  const CItemEx &item = *_item;
+  if (size == 0 || _virtPos >= item.Size)
+    return S_OK;
+  {
+    const UInt64 rem = item.Size - _virtPos;
+    if (size > rem)
+      size = (UInt32)rem;
+  }
+  while (_blockIndex < item.SparseBlocks.Size())
+  {
+    const CSparseBlock &sb = item.SparseBlocks[_blockIndex];
+    if (_virtPos < sb.Offset + sb.Size)
+      break;
+    _blockIndex++;
+  }
+  UInt64 next = item.Size;
+  if (_blockIndex < item.SparseBlocks.Size())
+  {
+    const CSparseBlock &sb = item.SparseBlocks[_blockIndex];
+    if (_virtPos >= sb.Offset)
+    {
+      const UInt64 rem = sb.Offset + sb.Size - _virtPos;
+      if (size > rem)
+        size = (UInt32)rem;
+      // (0 bytes read here: the data is cut, the caller reports a data error)
+      const HRESULT res = _stream->Read(data, size, &size);
+      _virtPos += size;
+      if (processedSize)
+        *processedSize = size;
+      return res;
+    }
+    next = sb.Offset;
+  }
+  {
+    const UInt64 rem = next - _virtPos;
+    if (size > rem)
+      size = (UInt32)rem;
+  }
+  memset(data, 0, size);
+  _virtPos += size;
+  if (processedSize)
+    *processedSize = size;
+  return S_OK;
+}
+
+
 Z7_COM7F_IMF(CHandler::Extract(const UInt32 *indices, UInt32 numItems,
     Int32 testMode, IArchiveExtractCallback *extractCallback))
 {
@@ -813,8 +887,21 @@ Z7_COM7F_IMF(CHandler::Extract(const UInt32 *indices, UInt32 numItems,
     outStreamSpec->Init(skipMode ? 0 : unpackSize, true);
 
     CMyComPtr<ISequentialInStream> inStream2;
+    bool inStreamIsInited = false;
     if (!item->Is_Sparse())
       inStream2 = inStream;
+    else if (seqMode)
+    {
+      // GetStream(index) needs _items[index], which is empty in sequential mode
+      if (item->Method_Error)
+        opRes = NExtract::NOperationResult::kHeadersError; // as GetStream()
+      else
+      {
+        CSparseSeqStream *sparseSpec = new CSparseSeqStream;
+        inStream2 = sparseSpec;
+        sparseSpec->Init(inStream, item);
+      }
+    }
     else
     {
       const HRESULT hres = GetStream(index, &inStream2);
@@ -839,10 +926,18 @@ Z7_COM7F_IMF(CHandler::Extract(const UInt32 *indices, UInt32 numItems,
           RINOK(InStream_SeekSet(_stream, item->Get_DataPos()))
         }
         inStream->Init(item->Get_PackSize_Aligned());
+        inStreamIsInited = true;
         RINOK(copyCoder.Code(inStream2, outStreamSpec, NULL, lps))
       }
       if (outStreamSpec->GetRem() != 0)
         opRes = NExtract::NOperationResult::kDataError;
+    }
+    if (seqMode && item->Is_Sparse())
+    {
+      // the next header follows the item's data: what was not read of it is skipped
+      if (!inStreamIsInited)
+        inStream->Init(item->Get_PackSize_Aligned());
+      RINOK(copyCoder.Code(inStream, NULL, NULL, NULL))
     }
     if (seqMode)
     {
