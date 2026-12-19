@@ -213,7 +213,6 @@ test main--file-hashes {7z hashes of file} {
 	BLAKE3 e7c8d0658eab97ee7d800bca4e78f6962e51a7b18e7f8f7f702fb40031f260d9
 	CRC32 e7d705d3
 	CRC64 8ee8329f1ffd5768
-	MD2 d190c8d4f3ea806a3f476d77ac1a6a1b
 	MD4 3406bf9c189c0fcbd4b77c8af3e788b5
 	MD5 456bcdaa4f76b86a51ae5b6083838247
 	SHA1 5bf5b3692acb152f054d8d5fa4f38b46f177e32f
@@ -247,7 +246,6 @@ test main--content-hashes {7z hashes of archive content} {
 	BLAKE3 b7e9f7f105e6c40cbd1cfa959f8968c6dd702735508aecb268548205541ef7c3
 	CRC32 c601982a
 	CRC64 cd7bea76c167bcac
-	MD2 3b01edaa2e8de58bd7e15e50a5c26c00
 	MD4 1472a98f5c6d54dc5aecfa297b3ee831
 	MD5 8ddc6f30bb831efdb382fb40c1f0ce09
 	SHA1 6a86865444b02b83657b3e477c23301caee157b6

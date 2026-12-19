@@ -74,6 +74,7 @@ HRESULT CHashBundle::SetMethods(DECL_EXTERNAL_CODECS_LOC_VARS const UStringVecto
       ids.Clear();
       FOR_VECTOR (t, tempMethods)
       {
+        if (tempMethods[t] == 0x205) continue; // ignore obsolete/slow methods (e. g. MD2, see gh-606)
         unsigned index = ids.AddToUniqueSorted(tempMethods[t]);
         if (ids.Size() != methods.Size())
           methods.Insert(index, m);
