@@ -132,8 +132,16 @@ COMPRESS_OBJS = \
   $O\LizardRegister.obj \
   $O\Lz5Decoder.obj \
   $O\Lz5Register.obj \
+  $O\SnappyDecoder.obj \
+  $O\SnappyRegister.obj \
   $O\ZstdDecoder.obj \
   $O\ZstdRegister.obj \
+
+SNAPPY_OBJS = \
+  $O\snappy.obj \
+  $O\snappy-c.obj \
+  $O\snappy-sinksource.obj \
+  $O\snappy-stubs-internal.obj \
 
 COMMON_OBJS = \
   $(COMMON_OBJS) \
@@ -249,6 +257,8 @@ ZSTDMT_OBJS = \
   $O\lz4-mt_decompress.obj \
   $O\lz5-mt_common.obj \
   $O\lz5-mt_decompress.obj \
+  $O\snappy-mt_common.obj \
+  $O\snappy-mt_decompress.obj \
   $O\zstd-mt_threading.obj \
 
 !include "../../Aes.mak"

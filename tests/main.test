@@ -16,12 +16,13 @@ test main--usage {7z version, usage} {
 
 test main--formats {7z version, formats} {
 	7z i
-	assertLogged {^\s*7-Zip (?:\(\w+\) )?\d+.\d+ ZS} {\szstd\s+zst zstd tzst} {\sbrotli\s+br brotli tbr}
+	assertLogged {^\s*7-Zip (?:\(\w+\) )?\d+.\d+ ZS} {\szstd\s+zst zstd tzst} {\sbrotli\s+br brotli tbr} {\ssnappy\s+sz tsz}
 	assertLogged \
 		{\n\s*(?:0\s+)?ED\s+4F71102 BROTLI\s} \
 		{\n\s*(?:0\s+)?ED\s+4F71104 LZ4\s} \
 		{\n\s*(?:0\s+)?ED\s+4F71106 LIZARD\s} \
 		{\n\s*(?:0\s+)?ED\s+4F71105 LZ5\s} \
+		{\n\s*(?:0\s+)?ED\s+4F71107 SNAPPY\s} \
 		{\n\s*(?:0\s+)?ED\s+4F71101 ZSTD\s} \
 		{\n\s*(?:0\s+)?ED\s+21 FLZMA2\s}
 
@@ -65,7 +66,7 @@ test main--compress[lindex $t 0]-lckd-w-ssw {no error, compress file open for wr
 
 test main--pipe-a-to-e {7z simple compression / decompression via std-pipes} {
 	variable Z7_PATH
-	foreach t {zstd brotli bzip2 xz gzip lz4 lz5} {
+	foreach t {zstd brotli bzip2 xz gzip lz4 lz5 snappy} {
 		if {[catch {
 			tcltest::DebugDo 1 { catch { puts \t----debug--$t--:\n[7z a -t$t -mx3 -si -so . << "$t: This is a test string passed to stdin" | xxd -p]\n\t---/debug---- } }
 			7z a -t$t -mx3 -si -so . << "$t: This is a test string passed to stdin" | $Z7_PATH e -t$t -si -so
@@ -79,7 +80,7 @@ test main--pipe-a-to-e {7z simple compression / decompression via std-pipes} {
 
 test main--pipe-a-to-e-mx0 {7z simple compression / decompression via std-pipes, level 0} {
 	variable Z7_PATH
-	foreach t {zstd brotli bzip2 xz gzip lz4 lz5 lizard} {
+	foreach t {zstd brotli bzip2 xz gzip lz4 lz5 lizard snappy} {
 		if {[catch {
 			tcltest::DebugDo 1 { catch { puts \t----debug--$t--:\n[7z a -t$t -mx0 -si -so . << "$t: This is a test string passed to stdin" | xxd -p]\n\t---/debug---- } }
 			7z a -t$t -mx0 -si -so . << "$t: This is a test string passed to stdin" | $Z7_PATH e -t$t -si -so
@@ -95,7 +96,7 @@ test main--compress-mx0 {7z simple compression / decompression, level 0} -setup 
 	set tmpdir [file join [temporaryDirectory] 7z-test-[format %x-%lx [pid] [clock microseconds]]]
 	file mkdir $tmpdir
 } -body {
-	foreach t {zstd brotli LZMA2 lz4 lz5 lizard} {
+	foreach t {zstd brotli LZMA2 lz4 lz5 lizard snappy} {
 		set arcpath [file join $tmpdir test.$t.7z]
 		set v "$t: This is a test string passed to stdin"
 		if {[catch {
@@ -124,7 +125,7 @@ test main--compress-mx0 {7z simple compression / decompression, level 0} -setup 
 
 set BASEPATH [file dirname [file dirname [info script]]]
 set res [lsort [glob -directory [file join $BASEPATH C] -tails *z*]]
-foreach {t m} {zip {zstd Deflate} 7z {zstd brotli lz4 lz5 lizard}} {
+foreach {t m} {zip {zstd Deflate} 7z {zstd brotli lz4 lz5 lizard snappy}} {
 	foreach m $m {
 		test main--compress-mult-$t-$m {7z/zip simple compression / decompression multiple files} -setup {
 			set tmpdir [file join [temporaryDirectory] 7z-test-[format %x-%lx [pid] [clock microseconds]]]
@@ -154,7 +155,7 @@ set res {}
 test main--mmt-option {7z force multi-threaded & single-threaded compression / decompression} {
 	variable Z7_PATH
 	foreach mt {=on =off =1 =2 d2 d-2 p25u1 p1+1} {
-		foreach t {zstd brotli bzip2} {
+		foreach t {zstd brotli bzip2 snappy} {
 			if {[catch {
 				7z a -t$t -mmt$mt -mx3 -si -so . << "$t,mt$mt This is a test string passed to stdin" | $Z7_PATH e -t$t -mmt$mt -si -so
 			} res]} {
@@ -270,7 +271,7 @@ test main--decompress-currupt-archive {7z simple compression / decompression, de
 	set tmpdir [file join [temporaryDirectory] 7z-test-[format %x-%lx [pid] [clock microseconds]]]
 	file mkdir $tmpdir
 } -body {
-	foreach t {zstd brotli LZMA2 lz4 lz5 lizard} {
+	foreach t {zstd brotli LZMA2 lz4 lz5 lizard snappy} {
 		set v "$t: This is a test string passed to stdin [string repeat "test " 50]"
 		foreach m [list [list -t7z -m0=$t] -t$t] {
 			if {$t eq "LZMA2" && $m eq "-t$t"} continue

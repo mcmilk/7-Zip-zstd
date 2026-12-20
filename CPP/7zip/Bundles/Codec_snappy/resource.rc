@@ -1,0 +1,6 @@
+#include "../../../../C/7zVersionTr.h"
+#include "../../../../C/7zVersion.rc"
+
+MY_VERSION_INFO_DLL("7-Zip Snappy Plugin v1.3.1", "Snappy")
+
+101  ICON  "../../Archive/Icons/sz.ico"

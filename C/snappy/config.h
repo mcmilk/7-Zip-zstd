@@ -1,0 +1,48 @@
+#ifndef THIRD_PARTY_SNAPPY_OPENSOURCE_CMAKE_CONFIG_H_
+#define THIRD_PARTY_SNAPPY_OPENSOURCE_CMAKE_CONFIG_H_
+
+/* Portable configuration for building the Snappy library inside 7-Zip ZS.
+   Intrinsics/ISA-specific optimizations are disabled so the same source
+   builds cleanly on every supported compiler and target. */
+
+#if defined(_MSC_VER)
+/* Upstream Snappy is built here together with 7-Zip's /W4 /WX flags. */
+#pragma warning(disable : 4244) /* conversion possible loss of data */
+#pragma warning(disable : 4245) /* signed/unsigned mismatch */
+#pragma warning(disable : 4267) /* size_t conversion possible loss of data */
+#endif
+
+#if defined(__GNUC__) || defined(__clang__)
+#define HAVE_ATTRIBUTE_ALWAYS_INLINE 1
+#define HAVE_BUILTIN_CTZ 1
+#define HAVE_BUILTIN_EXPECT 1
+#define HAVE_BUILTIN_PREFETCH 1
+#else
+#define HAVE_ATTRIBUTE_ALWAYS_INLINE 0
+#define HAVE_BUILTIN_CTZ 0
+#define HAVE_BUILTIN_EXPECT 0
+#define HAVE_BUILTIN_PREFETCH 0
+#endif
+
+#define HAVE_FUNC_MMAP 0
+#define HAVE_FUNC_SYSCONF 0
+#define HAVE_LIBLZO2 0
+#define HAVE_LIBZ 0
+#define HAVE_LIBLZ4 0
+#define HAVE_SYS_MMAN_H 0
+#define HAVE_SYS_RESOURCE_H 0
+#define HAVE_SYS_TIME_H 0
+#define HAVE_SYS_UIO_H 0
+#define HAVE_UNISTD_H 0
+#define HAVE_WINDOWS_H 0
+
+#define SNAPPY_HAVE_SSSE3 0
+#define SNAPPY_HAVE_X86_CRC32 0
+#define SNAPPY_HAVE_BMI2 0
+#define SNAPPY_HAVE_NEON 0
+#define SNAPPY_RVV_1 0
+#define SNAPPY_RVV_0_7 0
+#define SNAPPY_HAVE_NEON_CRC32 0
+#define SNAPPY_IS_BIG_ENDIAN 0
+
+#endif  /* THIRD_PARTY_SNAPPY_OPENSOURCE_CMAKE_CONFIG_H_ */

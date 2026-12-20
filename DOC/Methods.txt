@@ -135,6 +135,7 @@ List of defined IDs
          04 - LZ4
          05 - LZ5
          06 - LIZARD
+         07 - SNAPPY
 
       12 xx - reserved (Denis Anisimov)
          01 - WavPack2

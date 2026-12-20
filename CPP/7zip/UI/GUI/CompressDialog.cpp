@@ -138,6 +138,7 @@ enum EMethodID
   kLIZARD_M2,
   kLIZARD_M3,
   kLIZARD_M4,
+  kSNAPPY,
   kSha256,
   kSha1,
   kCrc32,
@@ -165,6 +166,7 @@ static LPCSTR const kMethodsNames[] =
   , "Lizard"
   , "Lizard"
   , "Lizard"
+  , "Snappy"
   , "SHA256"
   , "SHA1"
   , "CRC32"
@@ -192,6 +194,7 @@ static LPCSTR const kMethodsNamesLong[] =
   , "Lizard, LIZv1"
   , "Lizard, FastLZ4 + Huffman"
   , "Lizard, LIZv1 + Huffman"
+  , "Snappy"
   , "SHA256"
   , "SHA1"
   , "CRC32"
@@ -228,6 +231,11 @@ static const EMethodID g_Lz5Methods[] =
   kLZ5
 };
 
+static const EMethodID g_SnappyMethods[] =
+{
+  kSNAPPY
+};
+
 static const EMethodID g_7zMethods[] =
 {
   kLZMA2,
@@ -244,6 +252,7 @@ static const EMethodID g_7zMethods[] =
   , kLIZARD_M2
   , kLIZARD_M3
   , kLIZARD_M4
+  , kSNAPPY
   , kFLZMA2
   , kCopy
 };
@@ -414,6 +423,12 @@ static const CFormatInfo g_Formats[] =
     METHODS_PAIR(g_Lz5Methods),
     kFF_MultiThread
   },
+  {
+    "Snappy",
+    (1 << 1) | (1 << 2),
+    METHODS_PAIR(g_SnappyMethods),
+    kFF_MultiThread
+  },
 /*
   {
     "Swfc",
@@ -453,6 +468,7 @@ static const signed char g_LevelRanges[][2] = {
   { 20, 29 }, // lizard m2
   { 30, 39 }, // lizard m3
   { 40, 49 }, // lizard m4
+  { 1, 2 }, // snappy
 };
 
 static bool IsMethodSupportedBySfx(int methodID)
@@ -1691,7 +1707,7 @@ void CCompressDialog::SetLevel2()
       LevelsEnd = 0;
       LevelsEndByMask = false;
       LevelsMask = 0;
-    } else if (id >= kZSTD && id <= kLIZARD_M4) {
+    } else if (id >= kZSTD && id <= kSNAPPY) {
       auto& r = g_LevelRanges[id - kZSTD];
       LevelsStart = r[0];
       LevelsEnd = r[1];
@@ -1706,6 +1722,8 @@ void CCompressDialog::SetLevel2()
         LevelsMask = g_Formats[9].LevelsMask;
       else if (id == kLZ5)
         LevelsMask = g_Formats[10].LevelsMask;
+      else if (id == kSNAPPY)
+        LevelsMask = g_Formats[11].LevelsMask;
     }
   }
   UInt32 level = m_Level.GetCount() > 0 ? (UInt32)m_Level.GetItemData_of_CurSel() : (LevelsEnd - LevelsStart + 1) / 2;
@@ -2916,6 +2934,7 @@ void CCompressDialog::SetNumThreads2()
     case kLIZARD_M2: numAlgoThreadsMax = 128; break;
     case kLIZARD_M3: numAlgoThreadsMax = 128; break;
     case kLIZARD_M4: numAlgoThreadsMax = 128; break;
+    case kSNAPPY: numAlgoThreadsMax = 128; break;
     case kFLZMA2: numAlgoThreadsMax = 128; break;
     case kLZMA: numAlgoThreadsMax = 2; break;
     case kLZMA2: numAlgoThreadsMax = 256 * 2; break; // MTCODER_THREADS_MAX * 2

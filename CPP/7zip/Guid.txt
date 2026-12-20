@@ -185,6 +185,7 @@ Handler GUIDs:
   10 lz5
   11 liz
   12 Lzip
+  13 snappy
 
   BF LVM
   C0 AVB

@@ -349,7 +349,13 @@ LZ4_OBJS = $(patsubst ../../../../C/lz4/%.c,$O/%.o,$(wildcard ../../../../C/lz4/
 XXH_OBJS = $(patsubst ../../../../C/hashes/%.c,$O/%.o,$(wildcard ../../../../C/hashes/xxh*.c))
 ZSTD_OBJS = $(patsubst ../../../../C/zstd/%.c,$O/%.o,$(wildcard ../../../../C/zstd/*.c))
 ZSTDMT_OBJS = $(patsubst ../../../../C/zstdmt/%.c,$O/%.o,$(wildcard ../../../../C/zstdmt/lz4*.c))
+ZSTDMT_OBJS += $(patsubst ../../../../C/zstdmt/%.c,$O/%.o,$(wildcard ../../../../C/zstdmt/snappy*.c))
 ZSTDMT_OBJS += $(patsubst ../../../../C/zstdmt/%.c,$O/%.o,../../../../C/zstdmt/zstd-mt_threading.c)
+SNAPPY_OBJS = \
+  $O/snappy.o \
+  $O/snappy-c.o \
+  $O/snappy-sinksource.o \
+  $O/snappy-stubs-internal.o
 FASTLZMA2_OBJS = $(patsubst ../../../../C/fast-lzma2/%.c,$O/%.o,$(wildcard ../../../../C/fast-lzma2/*.c))
 
 C_OBJS += \
@@ -368,11 +374,15 @@ COMMON_OBJS += \
 AR_OBJS += \
   $O/LzHandler.o \
   $O/Lz4Handler.o \
+  $O/SnappyHandler.o \
 
 COMPRESS_OBJS += \
   $O/Lz4Decoder.o \
   $O/Lz4Encoder.o \
   $O/Lz4Register.o \
+  $O/SnappyDecoder.o \
+  $O/SnappyEncoder.o \
+  $O/SnappyRegister.o \
   $O/ZstdEncoder.o \
   $O/ZstdRegister.o \
   $O/FastLzma2Register.o \
@@ -380,6 +390,7 @@ COMPRESS_OBJS += \
 OBJS = \
   $(LZMA_DEC_OPT_OBJS) \
   $(C_OBJS) \
+  $(SNAPPY_OBJS) \
   $(MT_OBJS) \
   $(SYS_OBJS) \
   $(COMMON_OBJS) \

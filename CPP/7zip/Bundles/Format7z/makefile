@@ -174,10 +174,19 @@ COMPRESS_OBJS = $(COMPRESS_OBJS) \
   $O\Lz5Decoder.obj \
   $O\Lz5Encoder.obj \
   $O\Lz5Register.obj \
+  $O\SnappyDecoder.obj \
+  $O\SnappyEncoder.obj \
+  $O\SnappyRegister.obj \
   $O\ZstdDecoder.obj \
   $O\ZstdEncoder.obj \
   $O\ZstdRegister.obj \
   $O\FastLzma2Register.obj \
+
+SNAPPY_OBJS = \
+  $O\snappy.obj \
+  $O\snappy-c.obj \
+  $O\snappy-sinksource.obj \
+  $O\snappy-stubs-internal.obj \
 
 BROTLI_OBJS = \
   $O/br_backward_references.obj \
@@ -284,6 +293,9 @@ ZSTDMT_OBJS = \
   $O\lz5-mt_common.obj \
   $O\lz5-mt_compress.obj \
   $O\lz5-mt_decompress.obj \
+  $O\snappy-mt_common.obj \
+  $O\snappy-mt_compress.obj \
+  $O\snappy-mt_decompress.obj \
   $O\zstd-mt_threading.obj \
 
 FASTLZMA2_OBJS = \

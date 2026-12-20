@@ -50,7 +50,7 @@ del %ARCH%.7z
 
 REM Codec Files
 mkdir codecs-%ARCH%
-FOR %%f IN (brotli flzma2 lizard lz4 lz5 zstd) DO (
+FOR %%f IN (brotli flzma2 lizard lz4 lz5 snappy zstd) DO (
   copy %BIN%\%%f.dll codecs-%ARCH%\%%f.dll
   IF %errorlevel% NEQ 0 EXIT 1
 )
