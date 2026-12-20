@@ -1,6 +1,8 @@
 /**
  * Snappy multithreading wrapper for 7-Zip ZS
  *
+ * (C) 2026 yjdyamv
+ *
  * This file is part of 7-Zip ZS and is licensed under the GNU LGPL.
  * See COPYING in the repository root.
  */

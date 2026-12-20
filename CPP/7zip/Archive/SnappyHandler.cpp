@@ -1,4 +1,5 @@
 // SnappyHandler.cpp
+// (C) 2026 yjdyamv
 
 #include "StdAfx.h"
 

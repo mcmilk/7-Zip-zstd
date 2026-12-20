@@ -1,3 +1,9 @@
+/* (C) 2026 yjdyamv
+ *
+ * This file is part of 7-Zip ZS and is licensed under the GNU LGPL.
+ * See COPYING in the repository root.
+ */
+
 #ifndef THIRD_PARTY_SNAPPY_OPENSOURCE_CMAKE_CONFIG_H_
 #define THIRD_PARTY_SNAPPY_OPENSOURCE_CMAKE_CONFIG_H_
 
