@@ -1,4 +1,4 @@
-// (C) 2026
+// (C) 2026 yjdyamv
 
 #include "StdAfx.h"
 #include "SnappyEncoder.h"

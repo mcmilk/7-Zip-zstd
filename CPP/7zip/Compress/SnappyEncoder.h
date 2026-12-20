@@ -1,4 +1,4 @@
-// (C) 2026
+// (C) 2026 yjdyamv
 
 #include "../../../C/Alloc.h"
 #include "../../../C/Threads.h"
