@@ -13,9 +13,17 @@
 
 #if defined(_MSC_VER)
 /* Upstream Snappy is built here together with 7-Zip's /W4 /WX flags. */
+#pragma warning(disable : 4127) /* conditional expression is constant */
 #pragma warning(disable : 4244) /* conversion possible loss of data */
 #pragma warning(disable : 4245) /* signed/unsigned mismatch */
 #pragma warning(disable : 4267) /* size_t conversion possible loss of data */
+#endif
+
+/* snappy.cc uses AVX2 intrinsics whenever __AVX__ is defined, but only
+   includes <immintrin.h> for BMI2/SSE4.2 targets. Some toolchains enable
+   AVX by default without those macros, so include it here explicitly. */
+#if defined(__x86_64__) && defined(__AVX__)
+#include <immintrin.h>
 #endif
 
 #if defined(__GNUC__) || defined(__clang__)
