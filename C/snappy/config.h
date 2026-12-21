@@ -8,8 +8,9 @@
 #define THIRD_PARTY_SNAPPY_OPENSOURCE_CMAKE_CONFIG_H_
 
 /* Portable configuration for building the Snappy library inside 7-Zip ZS.
-   Intrinsics/ISA-specific optimizations are disabled so the same source
-   builds cleanly on every supported compiler and target. */
+   Compiler capabilities and available ISA optimizations are detected from
+   predefined target macros, so the same source builds across all supported
+   compilers while keeping optimizations enabled when the target allows. */
 
 #if defined(_MSC_VER)
 /* Upstream Snappy is built here together with 7-Zip's /W4 /WX flags. */
@@ -70,7 +71,13 @@
 
 #define SNAPPY_RVV_1 0
 #define SNAPPY_RVV_0_7 0
+
+#if defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__) && \
+    __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+#define SNAPPY_IS_BIG_ENDIAN 1
+#else
 #define SNAPPY_IS_BIG_ENDIAN 0
+#endif
 
 /* SNAPPY_HAVE_BMI2, SNAPPY_HAVE_X86_CRC32 and SNAPPY_HAVE_NEON_CRC32 are
    detected by snappy.cc from the compiler's target macros (__BMI2__,
