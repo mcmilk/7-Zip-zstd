@@ -294,7 +294,16 @@ ZSTDMT_OBJS = \
   $O\lz4-mt_common.obj \
   $O\lz4-mt_compress.obj \
   $O\lz4-mt_decompress.obj \
+  $O\snappy-mt_common.obj \
+  $O\snappy-mt_compress.obj \
+  $O\snappy-mt_decompress.obj \
   $O\zstd-mt_threading.obj \
+
+SNAPPY_OBJS = \
+  $O\snappy.obj \
+  $O\snappy-c.obj \
+  $O\snappy-sinksource.obj \
+  $O\snappy-stubs-internal.obj \
 
 FASTLZMA2_OBJS = \
   $O\dict_buffer.obj \
@@ -329,12 +338,16 @@ AR_OBJS = \
   $(AR_OBJS) \
   $O\LzHandler.obj \
   $O\Lz4Handler.obj \
+  $O\SnappyHandler.obj \
 
 COMPRESS_OBJS = \
   $(COMPRESS_OBJS) \
   $O\Lz4Decoder.obj \
   $O\Lz4Encoder.obj \
   $O\Lz4Register.obj \
+  $O\SnappyDecoder.obj \
+  $O\SnappyEncoder.obj \
+  $O\SnappyRegister.obj \
   $O\ZstdEncoder.obj \
   $O\ZstdRegister.obj \
   $O\FastLzma2Register.obj \

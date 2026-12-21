@@ -35,7 +35,7 @@ mkdir -p "$OUTDIR"
 # standalone, minimalistic (flzma2, zstd)
 build 7zr   Bundles/Alone7z
 
-# standalone, small (flzma2, zstd, lz4, hashes)
+# standalone, small (flzma2, zstd, lz4, snappy, hashes)
 build 7za   Bundles/Alone
 
 # standalone, full featured

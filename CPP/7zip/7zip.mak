@@ -35,6 +35,7 @@ OBJS = \
   $(LZ5_OBJS) \
   $(ZSTD_OBJS) \
   $(ZSTDMT_OBJS) \
+  $(SNAPPY_OBJS) \
   $(FASTLZMA2_OBJS) \
   $(ASM_OBJS) \
   $O\resource.res \
@@ -219,6 +220,11 @@ $(ZSTDMT_OBJS): ../../../../C/zstdmt/$(*B).c
 	$(COMPL_O2)
 !ENDIF
 
+!IFDEF SNAPPY_OBJS
+$(SNAPPY_OBJS): ../../../../C/snappy/$(*B).cc
+	$(COMPL_O2) -DHAVE_CONFIG_H
+!ENDIF
+
 !IFDEF FASTLZMA2_OBJS
 $(FASTLZMA2_OBJS): ../../../../C/fast-lzma2/$(*B).c
 	$(COMPL_O2) -DNO_XXHASH -DFL2_7ZIP_BUILD
@@ -306,6 +312,8 @@ $(FASTLZMA2_OBJS): ../../../../C/fast-lzma2/$(*B).c
 	-I ../../../../C/lz4 \
 	-I ../../../../C/lz5 \
 	-I ../../../../C/zstd
+{../../../../C/snappy}.cc{$O}.obj::
+	$(CC) $(CFLAGS_O2) -DHAVE_CONFIG_H $<
 {../../../../C/fast-lzma2}.c{$O}.obj::
 	$(CCOMPLB) -DNO_XXHASH -DFL2_7ZIP_BUILD
 

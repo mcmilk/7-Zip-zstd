@@ -576,6 +576,8 @@ $O/QcowHandler.o: ../../Archive/QcowHandler.cpp
 	$(CXX) $(CXXFLAGS) $<
 $O/RpmHandler.o: ../../Archive/RpmHandler.cpp
 	$(CXX) $(CXXFLAGS) $<
+$O/SnappyHandler.o: ../../Archive/SnappyHandler.cpp
+	$(CXX) $(CXXFLAGS) $<
 $O/SparseHandler.o: ../../Archive/SparseHandler.cpp
 	$(CXX) $(CXXFLAGS) $<
 $O/SplitHandler.o: ../../Archive/SplitHandler.cpp
@@ -1598,6 +1600,22 @@ $O/lz5-mt_decompress.o: ../../../../C/zstdmt/lz5-mt_decompress.c
 	$(CC) $(CFLAGS) -I ../../../../C/lz5 -c $<
 $O/zstd-mt_threading.o: ../../../../C/zstdmt/zstd-mt_threading.c
 	$(CC) $(CFLAGS) -I ../../../../C/zstd -c $<
+$O/snappy-mt_common.o: ../../../../C/zstdmt/snappy-mt_common.c
+	$(CC) $(CFLAGS) -c $<
+$O/snappy-mt_compress.o: ../../../../C/zstdmt/snappy-mt_compress.c
+	$(CC) $(CFLAGS) -c $<
+$O/snappy-mt_decompress.o: ../../../../C/zstdmt/snappy-mt_decompress.c
+	$(CC) $(CFLAGS) -c $<
+
+# snappy
+$O/snappy.o: ../../../../C/snappy/snappy.cc
+	$(CXX) $(CXXFLAGS) -DHAVE_CONFIG_H $<
+$O/snappy-c.o: ../../../../C/snappy/snappy-c.cc
+	$(CXX) $(CXXFLAGS) -DHAVE_CONFIG_H $<
+$O/snappy-sinksource.o: ../../../../C/snappy/snappy-sinksource.cc
+	$(CXX) $(CXXFLAGS) -DHAVE_CONFIG_H $<
+$O/snappy-stubs-internal.o: ../../../../C/snappy/snappy-stubs-internal.cc
+	$(CXX) $(CXXFLAGS) -DHAVE_CONFIG_H $<
 
 # fast-lzma2
 $O/dict_buffer.o: ../../../../C/fast-lzma2/dict_buffer.c
@@ -1655,6 +1673,12 @@ $O/ZstdEncoder.o: ../../Compress/ZstdEncoder.cpp
 $O/ZstdDecoder.o: ../../Compress/ZstdDecoder.cpp
 	$(CXX) $(CXXFLAGS) $<
 $O/ZstdRegister.o: ../../Compress/ZstdRegister.cpp
+	$(CXX) $(CXXFLAGS) $<
+$O/SnappyDecoder.o: ../../Compress/SnappyDecoder.cpp
+	$(CXX) $(CXXFLAGS) $<
+$O/SnappyEncoder.o: ../../Compress/SnappyEncoder.cpp
+	$(CXX) $(CXXFLAGS) $<
+$O/SnappyRegister.o: ../../Compress/SnappyRegister.cpp
 	$(CXX) $(CXXFLAGS) $<
 
 $O/7zMain.o: ../../../../C/Util/7z/7zMain.c

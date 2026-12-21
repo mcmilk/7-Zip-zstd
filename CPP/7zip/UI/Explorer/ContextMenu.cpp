@@ -443,6 +443,7 @@ static const char * const kArcExts[] =
   , "lz4"
   , "lz5"
   , "rar"
+  , "sz"
   , "zip"
   , "zst"
 };

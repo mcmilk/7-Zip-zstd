@@ -33,7 +33,10 @@ You can install it in two ways:
 
 6. [Fast LZMA2] v1.0.1 is a LZMA2 compression algorithm, 20% to 100% faster than normal LZMA2 at levels 5 and above, but with a slightly lower compression ratio. It uses a parallel buffered radix matchfinder and some optimizations from Zstandard. The codec uses much less additional memory per thread than standard LZMA2.
    - Levels: 1..9
-   
+
+7. [Snappy] v1.3.1 (Google's official implementation) is a fast compressor/decompressor focused on speed rather than maximum compression. It uses the standard Snappy framing format (`.sz`, multi-threaded by independent 64 KiB chunks).
+   - Levels: 1..2
+
 ### Encryption overview
 1. [7zAES] is the default encryption method of 7-Zip, using AES-256 in CBC mode with SHA-256 based key derivation.
    - Key derivation: SHA-256 iterative hashing
@@ -68,7 +71,7 @@ differently (plugin-capable vs. standalone), which can affect available formats/
 |--------|-------------|
 | `7z`   | Full 7‑Zip command-line tool which loads it's modules/codecs via 7z.so. |
 | `7zz`  | Official standalone 7‑Zip binary used on Linux/macOS packages - no external plugins via 7z.so. |
-| `7za`  | Standalone executable which supports fewer archive formats than `7z`. (Minimal + LZ4 and Hashes) |
+| `7za`  | Standalone executable which supports fewer archive formats than `7z`. (Minimal + LZ4, Snappy and Hashes) |
 | `7zr`  | Minimal "light" standalone executable focused on the 7z format. (FLZMA2, Zstd) |
 
 ## 7-Zip Zstandard Edition (full setup, with GUI and Explorer integration)
@@ -121,6 +124,7 @@ Codecs:
  0  ED   4F71104 LZ4
  0  ED   4F71106 LIZARD
  0  ED   4F71105 LZ5
+ 0  ED   4F71107 SNAPPY
  0  ED   4F71101 ZSTD
  0  ED        21 FLZMA2
  0  EDF  6F10701 7zAES
@@ -393,6 +397,7 @@ You find this project useful, maybe you consider a donation ;-)
   - [Lizard] Version 2.2
   - [LZ4] Version 1.11.1
   - [LZ5] Version 1.5
+  - [Snappy] Version 1.3.1
   - [Zstandard] Version 1.6.0
   - [XChaCha20/XChaCha20-Poly1305] Version 1.0.0
   - [AES+XChaCha20-Poly1305] (AXP) cascade cipher, Version 1.0.0
@@ -411,6 +416,7 @@ We are planning a to use a code signed installer again, https://github.com/mcmil
 [BLAKE3]:https://github.com/BLAKE3-team/BLAKE3
 [LZ4]:https://github.com/lz4/lz4/
 [LZ5]:https://github.com/inikep/lz5/
+[Snappy]:https://github.com/google/snappy/
 [Zstandard]:https://github.com/facebook/zstd/
 [Lizard]:https://github.com/inikep/lizard/
 [Fast LZMA2]:https://github.com/conor42/fast-lzma2

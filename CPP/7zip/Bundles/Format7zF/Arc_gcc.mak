@@ -407,10 +407,17 @@ AR_OBJS += \
   $O/Lz4Handler.o \
   $O/Lz5Handler.o \
   $O/LizardHandler.o \
+  $O/SnappyHandler.o \
   $O/XXH32Reg.o \
   $O/XXH64Reg.o \
   $O/XXH3-64Reg.o \
   $O/XXH3-128Reg.o \
+
+SNAPPY_OBJS = \
+  $O/snappy.o \
+  $O/snappy-c.o \
+  $O/snappy-sinksource.o \
+  $O/snappy-stubs-internal.o \
 
 COMPRESS_OBJS += \
   $O/BrotliDecoder.o \
@@ -425,6 +432,9 @@ COMPRESS_OBJS += \
   $O/Lz5Decoder.o \
   $O/Lz5Encoder.o \
   $O/Lz5Register.o \
+  $O/SnappyDecoder.o \
+  $O/SnappyEncoder.o \
+  $O/SnappyRegister.o \
   $O/ZstdEncoder.o \
   $O/ZstdRegister.o \
   $O/FastLzma2Register.o \
@@ -432,6 +442,7 @@ COMPRESS_OBJS += \
 ARC_OBJS = \
   $(LZMA_DEC_OPT_OBJS) \
   $(C_OBJS) \
+  $(SNAPPY_OBJS) \
   $(MT_OBJS) \
   $(COMMON_OBJS) \
   $(WIN_OBJS) \
