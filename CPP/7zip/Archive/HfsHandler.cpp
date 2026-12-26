@@ -268,6 +268,7 @@ static const char * const g_Methods[] =
 
 static const Byte k_COPY_Uncompressed_Marker = 0xcc;
 static const Byte k_LZVN_Uncompressed_Marker = 6;
+static const Byte k_LZFSE_Uncompressed_Marker = 0xFF;
 
 void CCompressHeader::Parse(const Byte *p, size_t dataSize)
 {
@@ -292,7 +293,6 @@ void CCompressHeader::Parse(const Byte *p, size_t dataSize)
     IsResource = true;
     if (dataSize == 0)
       IsSupported = (
-          Method != kMethod_LZFSE_RSRC &&
           Method != kMethod_COPY_RSRC);
     return;
   }
@@ -2066,7 +2066,9 @@ HRESULT CDecoder::ExtractResourceFork_LZFSE(
     RINOK(ReadStream_FALSE(inStream, _buf, size))
     const Byte *buf = _buf;
 
-    if (buf[0] == k_LZVN_Uncompressed_Marker)
+    if (buf[0] == (_lzfseDecoder->LzvnMode ?
+        k_LZVN_Uncompressed_Marker :
+        k_LZFSE_Uncompressed_Marker))
     {
       if (size - 1 != blockSize)
         return S_FALSE;
@@ -2337,12 +2339,18 @@ HRESULT CDecoder::Extract(
     // for debug:
     // hres = NCompress::CopyStream(inStreamFork, realOutStream, NULL);
   }
-  else if (compressHeader.Method == NHfs::kMethod_LZVN_RSRC)
-  {
+  else if (compressHeader.Method == NHfs::kMethod_LZVN_RSRC ||
+           compressHeader.Method == NHfs::kMethod_LZFSE_RSRC) {
+
+    bool oldLzvnMode = _lzfseDecoder->LzvnMode;
+    _lzfseDecoder->LzvnMode = (compressHeader.Method == NHfs::kMethod_LZVN_RSRC);
+
     hres = ExtractResourceFork_LZFSE(
         inStreamFork, realOutStream,
         forkSize, compressHeader.UnpackSize,
         progressStart, extractCallback);
+
+    _lzfseDecoder->LzvnMode = oldLzvnMode;
   }
   /*
   else if (compressHeader.Method == NHfs::kMethod_ZBM_RSRC)
