@@ -1806,6 +1806,39 @@ HRESULT CAgent::ReadItems()
   return _proxy->Load(GetArc(), _progress_ArchiveOpenCallback_for_Open);
 }
 
+HRESULT CAgent::GetCodePage(UInt32 *codePage, Int32 *force) const
+{
+  IInArchive *archive = GetArchive();
+  if (!archive)
+    return E_NOTIMPL;
+  CMyComPtr<IArchiveSetCodePage> codePageSpec;
+  RINOK(archive->QueryInterface(IID_IArchiveSetCodePage, (void **)&codePageSpec))
+  return codePageSpec->GetCodePage(codePage, force);
+}
+
+HRESULT CAgent::SetCodePage(UInt32 codePage, Int32 force)
+{
+  IInArchive *archive = GetArchive();
+  if (!archive)
+    return E_NOTIMPL;
+  CMyComPtr<IArchiveSetCodePage> codePageSpec;
+  RINOK(archive->QueryInterface(IID_IArchiveSetCodePage, (void **)&codePageSpec))
+
+  RINOK(codePageSpec->SetCodePage(codePage, force))
+
+  if (_proxy2)
+  {
+    delete _proxy2;
+    _proxy2 = NULL;
+  }
+  if (_proxy)
+  {
+    delete _proxy;
+    _proxy = NULL;
+  }
+  return ReadItems();
+}
+
 Z7_COM7F_IMF(CAgent::BindToRootFolder(IFolderFolder **resultFolder))
 {
   COM_TRY_BEGIN

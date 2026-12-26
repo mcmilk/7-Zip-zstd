@@ -28,6 +28,7 @@ static const UINT k_MenuID_OpenBookmark = 830;
 static const UINT k_MenuID_SetBookmark = 810;
 static const UINT k_MenuID_TimePopup = IDM_VIEW_TIME_POPUP;
 static const UINT k_MenuID_Time = IDM_VIEW_TIME;
+static const UINT k_MenuID_CodePageFirst = IDM_VIEW_CODE_PAGE;
 
 #if 0
 // static const UINT k_MenuID_Bookmark_Temp = 850;
@@ -382,6 +383,24 @@ void MyLoadMenu(bool needResetMenu)
   }
 }
 
+struct CCodePageMenuItem
+{
+  UInt32 CodePage;
+  bool Force;
+  UInt32 LangID;
+};
+
+static const CCodePageMenuItem k_CodePageItems[] =
+{
+  // CodePage is ignored when Force is false. "Default" is a mode, not CP 0.
+  {     0, false, IDS_CODE_PAGE_DEFAULT },
+  {   932, true,  IDS_CODE_PAGE_932 },
+  {   936, true,  IDS_CODE_PAGE_936 },
+  {   949, true,  IDS_CODE_PAGE_949 },
+  {   950, true,  IDS_CODE_PAGE_950 },
+  { 65001, true,  IDS_CODE_PAGE_65001 }
+};
+
 void OnMenuActivating(HWND /* hWnd */, HMENU hMenu, int position)
 {
   HMENU mainMenu =
@@ -436,6 +455,28 @@ void OnMenuActivating(HWND /* hWnd */, HMENU hMenu, int position)
     menu.CheckItemByID(IDM_VIEW_AUTO_REFRESH, g_App.Get_AutoRefresh_Mode());
     // menu.CheckItemByID(IDM_VIEW_SHOW_STREAMS, g_App.Get_ShowNtfsStrems_Mode());
     // menu.CheckItemByID(IDM_VIEW_SHOW_DELETED, g_App.ShowDeletedFiles);
+
+    CPanel &panel = g_App.GetFocusedPanel();
+    UInt32 codePage = 0;
+    bool force = false;
+    const bool codePageSupported = panel.GetCodePage(codePage, force);
+    menu.EnableItem(IDM_VIEW_CODE_PAGE_POPUP,
+        MF_BYCOMMAND | (codePageSupported ? MF_ENABLED : MF_GRAYED));
+
+    unsigned codePageIndex = 0;
+    if (codePageSupported)
+    {
+      for (unsigned k = 0; k < Z7_ARRAY_SIZE(k_CodePageItems); k++)
+      {
+        const CCodePageMenuItem &codePageItem = k_CodePageItems[k];
+        if (codePageItem.Force == force
+            && (!force || codePageItem.CodePage == codePage))
+        {
+          codePageIndex = k;
+          break;
+        }
+      }
+    }
 
     for (unsigned i = 0;; i++)
     {
@@ -502,6 +543,23 @@ void OnMenuActivating(HWND /* hWnd */, HMENU hMenu, int position)
 
         if (subMenu.AppendItem(MF_STRING, IDM_VIEW_TIME_UTC, L"UTC"))
           subMenu.CheckItemByID(IDM_VIEW_TIME_UTC, g_Timestamp_Show_UTC);
+      }
+      else if (item.hSubMenu && item.wID == IDM_VIEW_CODE_PAGE_POPUP)
+      {
+        CMenu subMenu;
+        subMenu.Attach(menu.GetSubMenu((int)i));
+        subMenu.RemoveAllItems();
+        for (unsigned k = 0; k < Z7_ARRAY_SIZE(k_CodePageItems); k++)
+        {
+          const CCodePageMenuItem &codePageItem = k_CodePageItems[k];
+          UString s = LangString(codePageItem.LangID);
+          subMenu.AppendItem(MF_STRING, k_MenuID_CodePageFirst + k, s);
+        }
+        subMenu.CheckRadioItem(
+            k_MenuID_CodePageFirst,
+            k_MenuID_CodePageFirst + Z7_ARRAY_SIZE(k_CodePageItems) - 1,
+            k_MenuID_CodePageFirst + codePageIndex,
+            MF_BYCOMMAND);
       }
     }
   }
@@ -812,6 +870,17 @@ bool OnMenuCommand(HWND hWnd, unsigned id)
 {
   if (ExecuteFileCommand(id))
     return true;
+
+  if (id >= k_MenuID_CodePageFirst)
+  {
+    const unsigned index = id - k_MenuID_CodePageFirst;
+    if (index < Z7_ARRAY_SIZE(k_CodePageItems))
+    {
+      const CCodePageMenuItem &item = k_CodePageItems[index];
+      g_App.GetFocusedPanel().SetCodePage(item.CodePage, item.Force);
+      return true;
+    }
+  }
 
   switch (id)
   {

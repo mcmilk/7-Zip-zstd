@@ -28,6 +28,25 @@ Z7_COM7F_IMF(CAgentFolder::SetZoneIdFile(const Byte *data, UInt32 size))
   return S_OK;
 }
 
+Z7_COM7F_IMF(CAgentFolder::GetCodePage(UInt32 *codePage, Int32 *force))
+{
+  return _agentSpec->GetCodePage(codePage, force);
+}
+
+Z7_COM7F_IMF(CAgentFolder::SetCodePage(UInt32 codePage, Int32 force))
+{
+  COM_TRY_BEGIN
+  RINOK(_agentSpec->SetCodePage(codePage, force))
+
+  _proxy = _agentSpec->_proxy;
+  _proxy2 = _agentSpec->_proxy2;
+  _proxyDirIndex = k_Proxy_RootDirIndex;
+  _items.Clear();
+  _isAltStreamFolder = false;
+  return S_OK;
+  COM_TRY_END
+}
+
 
 Z7_COM7F_IMF(CAgentFolder::CopyTo(Int32 moveMode, const UInt32 *indices, UInt32 numItems,
     Int32 includeAltStreams, Int32 replaceAltStreamCharsMode,

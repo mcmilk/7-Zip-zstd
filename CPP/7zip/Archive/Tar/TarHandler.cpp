@@ -1115,6 +1115,28 @@ void CHandler::Init()
   // _handlerTimeOptions.Write_MTime.Val = true; // it's default already
 }
 
+Z7_COM7F_IMF(CHandler::SetCodePage(UInt32 codePage, Int32 force))
+{
+  if (force)
+  {
+    _forceCodePage = true;
+    _curCodePage = _specifiedCodePage = _openCodePage = codePage;
+  }
+  else
+  {
+    _forceCodePage = false;
+    _curCodePage = _specifiedCodePage = _openCodePage = CP_UTF8;
+  }
+  return S_OK;
+}
+
+Z7_COM7F_IMF(CHandler::GetCodePage(UInt32 *codePage, Int32 *force))
+{
+  *codePage = _specifiedCodePage;
+  *force = _forceCodePage ? 1 : 0;
+  return S_OK;
+}
+
 
 Z7_COM7F_IMF(CHandler::SetProperties(const wchar_t * const *names, const PROPVARIANT *values, UInt32 numProps))
 {

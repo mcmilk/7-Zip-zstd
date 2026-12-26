@@ -685,6 +685,28 @@ Z7_COM7F_IMF(CHandler::GetProperty(UInt32 index, PROPID propID, PROPVARIANT *val
   COM_TRY_END
 }
 
+Z7_COM7F_IMF(CHandler::SetCodePage(UInt32 codePage, Int32 force))
+{
+  if (force)
+  {
+    _forceCodePage = true;
+    _specifiedCodePage = codePage;
+  }
+  else
+  {
+    _forceCodePage = false;
+    _specifiedCodePage = CP_OEMCP;
+  }
+  return S_OK;
+}
+
+Z7_COM7F_IMF(CHandler::GetCodePage(UInt32 *codePage, Int32 *force))
+{
+  *codePage = _specifiedCodePage;
+  *force = _forceCodePage ? 1 : 0;
+  return S_OK;
+}
+
 
 
 /*

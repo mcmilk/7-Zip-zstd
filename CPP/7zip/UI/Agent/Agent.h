@@ -59,6 +59,7 @@ class CAgentFolder Z7_final:
   public IArchiveFolder,
   public IArchiveFolderInternal,
   public IInArchiveGetStream,
+  public IFolderSetCodePage,
   public IFolderSetZoneIdMode,
   public IFolderSetZoneIdFile,
   public IFolderOperations,
@@ -75,6 +76,7 @@ class CAgentFolder Z7_final:
     Z7_COM_QI_ENTRY(IArchiveFolder)
     Z7_COM_QI_ENTRY(IArchiveFolderInternal)
     Z7_COM_QI_ENTRY(IInArchiveGetStream)
+    Z7_COM_QI_ENTRY(IFolderSetCodePage)
     Z7_COM_QI_ENTRY(IFolderSetZoneIdMode)
     Z7_COM_QI_ENTRY(IFolderSetZoneIdFile)
     Z7_COM_QI_ENTRY(IFolderOperations)
@@ -92,6 +94,7 @@ class CAgentFolder Z7_final:
   Z7_IFACE_COM7_IMP(IArchiveFolder)
   Z7_IFACE_COM7_IMP(IArchiveFolderInternal)
   Z7_IFACE_COM7_IMP(IInArchiveGetStream)
+  Z7_IFACE_COM7_IMP(IFolderSetCodePage)
   Z7_IFACE_COM7_IMP(IFolderSetZoneIdMode)
   Z7_IFACE_COM7_IMP(IFolderSetZoneIdFile)
   Z7_IFACE_COM7_IMP(IFolderOperations)
@@ -254,6 +257,8 @@ public:
   const CArc &GetArc() const { return _archiveLink.Arcs.Back(); }
   IInArchive *GetArchive() const { if ( _archiveLink.Arcs.IsEmpty()) return NULL; return GetArc().Archive; }
   bool CanUpdate() const;
+  HRESULT GetCodePage(UInt32 *codePage, Int32 *force) const;
+  HRESULT SetCodePage(UInt32 codePage, Int32 force);
 
   bool Is_Attrib_ReadOnly() const
   {

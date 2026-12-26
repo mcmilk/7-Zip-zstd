@@ -119,5 +119,19 @@ Z7_IFACE_CONSTR_FOLDERARC(IFolderSetZoneIdFile, 0x13)
 
 Z7_IFACE_CONSTR_FOLDERARC(IFolderArchiveUpdateCallback_MoveArc, 0x14)
 
+/*
+  Implemented by an archive folder. The archive handler decides whether
+  code page switching is supported. GetCodePage returns S_OK only when it is
+  supported, and a failure code otherwise.
+  A successful SetCodePage rebinds the folder to the archive root using
+  names generated with the new code page.
+*/
+
+#define Z7_IFACEM_IFolderSetCodePage(x) \
+  x(SetCodePage(UInt32 codePage, Int32 force)) \
+  x(GetCodePage(UInt32 *codePage, Int32 *force)) \
+
+Z7_IFACE_CONSTR_FOLDERARC(IFolderSetCodePage, 0x15)
+
 Z7_PURE_INTERFACES_END
 #endif
