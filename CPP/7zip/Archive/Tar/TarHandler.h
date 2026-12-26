@@ -14,11 +14,12 @@
 namespace NArchive {
 namespace NTar {
 
-Z7_CLASS_IMP_CHandler_IInArchive_4(
+Z7_CLASS_IMP_CHandler_IInArchive_5(
     IArchiveOpenSeq
   , IInArchiveGetStream
   , ISetProperties
   , IOutArchive
+  , IArchiveSetCodePage
 )
 public:
   CObjectVector<CItemEx> _items;

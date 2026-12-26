@@ -107,6 +107,7 @@
 #define IDM_VIEW_AUTO_REFRESH    738
 // #define IDM_VIEW_SHOW_DELETED    739
 // #define IDM_VIEW_SHOW_STREAMS    740
+#define IDM_VIEW_CODE_PAGE       741
 
 #define IDM_VIEW_ARCHIVE_TOOLBAR            750
 #define IDM_VIEW_STANDARD_TOOLBAR           751
@@ -127,6 +128,14 @@
 
 #define IDM_HELP_CONTENTS        960
 #define IDM_ABOUT                961
+
+#define IDM_VIEW_CODE_PAGE_POPUP    1500
+#define IDS_CODE_PAGE_DEFAULT       1501
+#define IDS_CODE_PAGE_932           1502
+#define IDS_CODE_PAGE_936           1503
+#define IDS_CODE_PAGE_949           1504
+#define IDS_CODE_PAGE_950           1505
+#define IDS_CODE_PAGE_65001         1506
 
 #define IDS_OPTIONS                     2100
 
