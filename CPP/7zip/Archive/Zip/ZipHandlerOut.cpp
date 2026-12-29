@@ -418,7 +418,8 @@ Z7_COM7F_IMF(CHandler::UpdateItems(ISequentialOutStream *outStream, UInt32 numIt
         UnicodeStringToMultiByte2(options.Password, (LPCOLESTR)password, CP_OEMCP);
       if (options.IsAesMode)
       {
-        if (options.Password.Len() > NCrypto::NWzAes::kPasswordSizeMax)
+        const unsigned kPasswordSizeMax_Encoder = (1 << 9) - 1; // 99 in v26.06-
+        if (options.Password.Len() > kPasswordSizeMax_Encoder)
           return E_INVALIDARG;
       }
     }

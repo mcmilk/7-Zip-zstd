@@ -166,7 +166,11 @@ extern CStartupInfo g_StartupInfo;
 
 int PrintErrorMessage(const char *message, unsigned code);
 int PrintErrorMessage(const char *message, const char *text);
+inline int PrintErrorMessage(const char *message, const AString &name)
+  { return PrintErrorMessage(message, name.Ptr()); }
 int PrintErrorMessage(const char *message, const wchar_t *name, unsigned maxLen = 70);
+inline int PrintErrorMessage(const char *message, const UString &name, unsigned maxLen = 70)
+  { return PrintErrorMessage(message, name.Ptr(), maxLen); }
 
 #define  MY_TRY_BEGIN  try {
 

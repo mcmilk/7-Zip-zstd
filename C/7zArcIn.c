@@ -367,7 +367,7 @@ static SRes SkipBitUi32s(CSzData *sd, UInt32 numItems)
   SZ_READ_BYTE(allAreDefined)
   if (!allAreDefined)
   {
-    const size_t numBytes = (numItems + 7) >> 3;
+    const size_t numBytes = (numItems >> 3) + ((numItems & 7) != 0);
     if (numBytes > sd->Size)
       return SZ_ERROR_ARCHIVE;
     numDefined = CountDefinedBits(sd->Data, numItems);

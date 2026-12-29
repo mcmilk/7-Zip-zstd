@@ -2777,7 +2777,7 @@ static bool Is_Path1_Prefixed_by_Path2(const UString &path, const UString &prefi
   const unsigned len = prefix.Len();
   if (path.Len() < len)
     return false;
-  return CompareFileNames(path.Left(len), prefix) == 0;
+  return AreEqual_FilePaths_UString(path.Left(len), prefix);
 }
 
 static bool IsFolderInTemp(const UString &path)

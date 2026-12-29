@@ -1,6 +1,17 @@
 HISTORY of the 7-Zip source code
 --------------------------------
 
+26.07          2026-12-29
+-------------------------
+- Improved support for ISO, CRAMFS and CPIO archives.
+- Some bugs and vulnerabilities were fixed.
+- The bug was fixed in C version of 7z decoder : 7zArcIn.c file.
+  The decoder did not work correctly with certain specially crafted 7z archives.
+- The bug was fixed in single-call version of xz decoder.
+  The XzUnpacker_CodeFull() function did not work correctly
+  if the xz stream contained more than one block.
+
+
 26.06          2026-11-06
 -------------------------
 - Improved support for split files created by "split" utility in Linux.

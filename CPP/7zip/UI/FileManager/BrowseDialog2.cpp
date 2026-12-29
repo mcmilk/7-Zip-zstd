@@ -263,7 +263,7 @@ public:
 
   bool IsExactTempFolder(const UString &pathPrefix) const
   {
-    return CompareFileNames(pathPrefix, TempFolderPath) == 0;
+    return AreEqual_FilePaths_UString(pathPrefix, TempFolderPath);
   }
 
   CBrowseDialog2():

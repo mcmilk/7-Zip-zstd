@@ -454,7 +454,7 @@ static HRESULT CopyFile_Ask(
     const CFileInfo &srcFileInfo,
     const FString &destPath)
 {
-  if (CompareFileNames(destPath, srcPath) == 0)
+  if (AreEqual_FilePaths_FString(destPath, srcPath))
   {
     RINOK(SendMessageError(state.Callback,
         state.MoveMode ?
@@ -562,7 +562,7 @@ static bool IsDestChild(const FString &src, const FString &dest)
     return false;
   if (dest.Len() != len && dest[len] != FCHAR_PATH_SEPARATOR)
     return false;
-  return CompareFileNames(dest.Left(len), src) == 0;
+  return AreEqual_FilePaths_FString(dest.Left(len), src);
 }
 
 static HRESULT CopyFolder(

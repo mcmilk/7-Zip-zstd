@@ -458,7 +458,13 @@ int APIENTRY WinMain(HINSTANCE  hInstance, HINSTANCE /* hPrevInstance */,
   }
   catch(const CMessagePathException &e)
   {
-    ErrorMessage(e);
+    UString s (e.Message);
+    if (!e.Path.IsEmpty())
+    {
+      s.Add_LF();
+      s += e.Path;
+    }
+    ErrorMessage(s);
     return NExitCode::kUserError;
   }
   catch(const CSystemException &systemError)
