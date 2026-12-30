@@ -151,7 +151,14 @@ int Z7_CDECL main
   {
     PrintError(kException_CmdLine_Error_Message);
     if (g_ErrStream)
-      *g_ErrStream << e << endl;
+    {
+      *g_ErrStream << e.Message << endl;
+      if (!e.Path.IsEmpty())
+      {
+        g_ErrStream->NormalizePrint_UString_Path(e.Path);
+        *g_ErrStream << endl;
+      }
+    }
     return (NExitCode::kUserError);
   }
   catch(const CSystemException &systemError)

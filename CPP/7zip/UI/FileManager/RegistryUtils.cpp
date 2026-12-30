@@ -215,9 +215,9 @@ bool WantLowercaseHashes() { return ReadFMOption(kLowercaseHashes); }
 
 static CSysString GetFlatViewName(UInt32 panelIndex)
 {
-  TCHAR panelString[16];
-  ConvertUInt32ToString(panelIndex, panelString);
-  return (CSysString)kFlatViewName + panelString;
+  CSysString s(kFlatViewName);
+  s.Add_UInt32(panelIndex);
+  return s;
 }
 
 void SaveFlatView(UInt32 panelIndex, bool enable) { SaveOption(GetFlatViewName(panelIndex), enable); }

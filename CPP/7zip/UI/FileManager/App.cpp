@@ -723,9 +723,9 @@ void CApp::OnCopy(bool move, bool copyToSame, unsigned srcPanelIndex)
 
     bool possibleToUseDestPanel = false;
 
-    if (CompareFileNames(destPath, destPanel.GetFsPath()) == 0)
+    if (AreEqual_FilePaths_UString(destPath, destPanel.GetFsPath()))
     {
-      if (NumPanels == 1 || CompareFileNames(destPath, srcPanel.GetFsPath()) == 0)
+      if (NumPanels == 1 || AreEqual_FilePaths_UString(destPath, srcPanel.GetFsPath()))
       {
         srcPanel.MessageBox_Error(L"Cannot copy files onto itself");
         return;

@@ -205,7 +205,7 @@ void CPlugin::EnterToDirectory(const UString &dirName)
   UString s = dirName;
   if (dirName.IsEqualTo(kDotsReplaceString))
     s = "..";
-  _folder->BindToFolder(s, &newFolder);
+  _folder->BindToFolder(s.Ptr(), &newFolder);
   if (!newFolder)
   {
     if (dirName.IsEmpty())

@@ -28,6 +28,8 @@
 #include "../../../Windows/SecurityUtils.h"
 #endif
 
+#include "../Common/EnumDirItems.h"
+
 #include "../GUI/ExtractRes.h"
 
 #include "resource.h"
@@ -815,6 +817,17 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE /* hPrevInstance */,
   catch(const CNewException &)
   {
     ErrorMessage(LangString(IDS_MEM_ERROR));
+    return 1;
+  }
+  catch(const CMessagePathException &e)
+  {
+    UString s (e.Message);
+    if (!e.Path.IsEmpty())
+    {
+      s.Add_LF();
+      s += e.Path;
+    }
+    ErrorMessage(s);
     return 1;
   }
   catch(const UString &s)

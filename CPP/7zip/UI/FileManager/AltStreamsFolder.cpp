@@ -635,7 +635,7 @@ static HRESULT CopyStream(
     IFolderOperationsExtractCallback *callback)
 {
   FString destPath = destPathSpec;
-  if (CompareFileNames(destPath, srcPath) == 0)
+  if (AreEqual_FilePaths_FString(destPath, srcPath))
   {
     RINOK(SendMessageError(callback, "Cannot copy file onto itself", destPath))
     return E_ABORT;

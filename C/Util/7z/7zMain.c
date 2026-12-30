@@ -1193,6 +1193,10 @@ int Z7_CDECL main(int numargs, char *args[])
   
   if (res == SZ_ERROR_UNSUPPORTED)
     PrintError("decoder doesn't support this archive");
+  else if (res == SZ_ERROR_ARCHIVE)
+    PrintError("error in archive headers");
+  else if (res == SZ_ERROR_NO_ARCHIVE)
+    PrintError("file is not 7z archive");
   else if (res == SZ_ERROR_MEM)
     PrintError("cannot allocate memory");
   else if (res == SZ_ERROR_CRC)

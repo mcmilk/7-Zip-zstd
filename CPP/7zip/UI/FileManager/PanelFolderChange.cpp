@@ -209,7 +209,7 @@ HRESULT CPanel::BindToPath(const UString &fullPath, const UString &arcFormat, CO
   
     if (sysPath.IsEmpty())
     {
-      _folder->BindToFolder(path, &newFolder);
+      _folder->BindToFolder(path.Ptr(), &newFolder);
     }
     else if (fileInfo.IsDir())
     {
@@ -225,7 +225,7 @@ HRESULT CPanel::BindToPath(const UString &fullPath, const UString &arcFormat, CO
       #endif
 
       NName::NormalizeDirPathPrefix(sysPath);
-      _folder->BindToFolder(sysPath, &newFolder);
+      _folder->BindToFolder(sysPath.Ptr(), &newFolder);
     }
     else
     {
@@ -252,7 +252,7 @@ HRESULT CPanel::BindToPath(const UString &fullPath, const UString &arcFormat, CO
       }
       
       if (res == S_FALSE)
-        _folder->BindToFolder(fs2us(dirPrefix), &newFolder);
+        _folder->BindToFolder(fs2us(dirPrefix).Ptr(), &newFolder);
       else
       {
         RINOK(res)
@@ -287,7 +287,7 @@ HRESULT CPanel::BindToPath(const UString &fullPath, const UString &arcFormat, CO
       }
 
       CMyComPtr<IFolderFolder> newFolder;
-      _folder->BindToFolder(s, &newFolder);
+      _folder->BindToFolder(s.Ptr(), &newFolder);
       if (newFolder)
         curPos += skipLen;
       else if (_folderAltStreams)
@@ -297,7 +297,7 @@ HRESULT CPanel::BindToPath(const UString &fullPath, const UString &arcFormat, CO
         {
           UString baseName = s;
           baseName.DeleteFrom((unsigned)pos);
-          if (_folderAltStreams->BindToAltStreams(baseName, &newFolder) == S_OK && newFolder)
+          if (_folderAltStreams->BindToAltStreams(baseName.Ptr(), &newFolder) == S_OK && newFolder)
             curPos += (unsigned)pos + 1;
         }
       }
