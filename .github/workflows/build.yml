@@ -13,6 +13,7 @@ jobs:
           - arch: x64
             is_arm: false
             runner: ubuntu-latest
+            my_arch: -march=x86-64-v2
           - arch: arm64
             is_arm: true
             runner: ubuntu-26.04-arm
@@ -27,20 +28,32 @@ jobs:
         wget -q "https://github.com/Terraspace/UASM/releases/download/v2.57r/uasm257_linux64.zip"
         unzip uasm257_linux64.zip uasm
         sudo install -m 755 uasm /usr/bin
+    - name: Use the baseline (non-amd64v3) C runtime files
+      if: ${{ !matrix.is_arm }}
+      run: |
+        v=$(gcc -dumpversion | cut -d. -f1)
+        sudo apt-get -o APT::Architecture-Variants="" update
+        sudo apt-get -o APT::Architecture-Variants="" install -y --reinstall --allow-downgrades libc6-dev libgcc-$v-dev libstdc++-$v-dev
     - name: Build via clang
       run: |
         cd ${{ github.workspace }}/CPP
-        CC="clang" CXX="clang++" OUTDIR="$PWD/build-clang" ./build-lx.sh
+        MY_ARCH="${{ matrix.my_arch }}" CC="clang" CXX="clang++" OUTDIR="$PWD/build-clang" ./build-lx.sh
     - name: Build via gcc
       run: |
         cd ${{ github.workspace }}/CPP
-        CC="gcc" CXX="g++" OUTDIR="$PWD/build-gcc" ./build-lx.sh
+        MY_ARCH="${{ matrix.my_arch }}" CC="gcc" CXX="g++" OUTDIR="$PWD/build-gcc" ./build-lx.sh
     - name: Test with clang binary
       run: |
         Z7_PATH="CPP/build-clang/7z" tclsh tests/7z-test.tcl -verbose tsem
     - name: Test with gcc binary
       run: |
         Z7_PATH="CPP/build-gcc/7z" tclsh tests/7z-test.tcl -verbose tsem
+    - name: Check that the x64 binaries do not need x86-64-v3
+      if: ${{ !matrix.is_arm }}
+      run: |
+        for f in CPP/build-gcc/* CPP/build-clang/*; do
+          if readelf -n "$f" | grep -q 'x86-64-v3'; then echo "::error::$f requires x86-64-v3"; exit 1; fi
+        done
     - name: Upload Build Artifacts (gcc)
       uses: actions/upload-artifact@v6
       with:
