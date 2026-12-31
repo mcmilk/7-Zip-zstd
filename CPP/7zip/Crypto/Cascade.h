@@ -51,6 +51,9 @@ protected:
   unsigned _xcBlockPos;
   UInt64 _xcCounter;
 
+  Byte _aesBlock[AES_BLOCK_SIZE];
+  unsigned _aesBlockPos;
+
   UInt32 *AesKeys() { return (UInt32 *)(void *)(Byte *)_aesKeys; }
 
   void PrepareKey();
@@ -68,6 +71,7 @@ protected:
     Z7_memset_0_ARRAY(_xcNonce);
     Z7_memset_0_ARRAY(_xcDerivedKey);
     Z7_memset_0_ARRAY(_xcBlock);
+    Z7_memset_0_ARRAY(_aesBlock);
   }
 };
 
@@ -84,6 +88,7 @@ protected:
   {
     Z7_memset_0_ARRAY(_aad);
     Z7_memset_0_ARRAY(_state);
+    Z7_memset_0_ARRAY(_stateBuf);
   }
 
   Byte _aad[2 + 32 + NAscon::kNonceSize + 16 + 24];
@@ -180,6 +185,9 @@ protected:
   unsigned _xcBlockPos;
   UInt64 _xcCounter;
 
+  Byte _aesBlock[AES_BLOCK_SIZE];
+  unsigned _aesBlockPos;
+
   Byte _polyKey[kPolyKeySize];
   NXChaCha20Poly1305::CPoly1305 _poly1305;
   Byte _aad[2 + 32 + 24 + 16];
@@ -204,6 +212,7 @@ protected:
     Z7_memset_0_ARRAY(_xcNonce);
     Z7_memset_0_ARRAY(_xcDerivedKey);
     Z7_memset_0_ARRAY(_xcBlock);
+    Z7_memset_0_ARRAY(_aesBlock);
     Z7_memset_0_ARRAY(_polyKey);
     Z7_memset_0_ARRAY(_aad);
   }
@@ -301,6 +310,9 @@ protected:
   unsigned _xcBlockPos;
   UInt64 _xcCounter;
 
+  Byte _aesBlock[AES_BLOCK_SIZE];
+  unsigned _aesBlockPos;
+
   Byte _keyAegis[NAegis256::kKeySize];
   Byte _aegisNonce[NAegis256::kNonceSize];
   NAegis256::CCipher _cipher;
@@ -323,6 +335,7 @@ protected:
     Z7_memset_0_ARRAY(_xcNonce);
     Z7_memset_0_ARRAY(_xcDerivedKey);
     Z7_memset_0_ARRAY(_xcBlock);
+    Z7_memset_0_ARRAY(_aesBlock);
     Z7_memset_0_ARRAY(_keyAegis);
     Z7_memset_0_ARRAY(_aegisNonce);
     Z7_memset_0_ARRAY(_aad);
