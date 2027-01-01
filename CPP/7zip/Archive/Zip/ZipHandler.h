@@ -28,6 +28,7 @@ class CHandler Z7_final:
   // public IArchiveGetRawProps,
   public IOutArchive,
   public ISetProperties,
+  public IArchiveSetCodePage,
   Z7_PUBLIC_ISetCompressCodecsInfo_IFEC
   public CMyUnknownImp
 {
@@ -35,6 +36,7 @@ class CHandler Z7_final:
   // Z7_COM_QI_ENTRY(IArchiveGetRawProps)
   Z7_COM_QI_ENTRY(IOutArchive)
   Z7_COM_QI_ENTRY(ISetProperties)
+  Z7_COM_QI_ENTRY(IArchiveSetCodePage)
   Z7_COM_QI_ENTRY_ISetCompressCodecsInfo_IFEC
   Z7_COM_QI_END
   Z7_COM_ADDREF_RELEASE
@@ -43,6 +45,7 @@ class CHandler Z7_final:
   // Z7_IFACE_COM7_IMP(IArchiveGetRawProps)
   Z7_IFACE_COM7_IMP(IOutArchive)
   Z7_IFACE_COM7_IMP(ISetProperties)
+  Z7_IFACE_COM7_IMP(IArchiveSetCodePage)
   DECL_ISetCompressCodecsInfo
 
 private:

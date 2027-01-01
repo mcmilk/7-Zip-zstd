@@ -131,6 +131,10 @@ BEGIN
       MENUITEM "Large Buttons",             IDM_VIEW_TOOLBARS_LARGE_BUTTONS
       MENUITEM "Show Buttons Text",         IDM_VIEW_TOOLBARS_SHOW_BUTTONS_TEXT
     END
+    POPUP "Code Page" MY_MENUITEM_ID(IDM_VIEW_CODE_PAGE_POPUP)
+    BEGIN
+      MENUITEM "Default",                   IDM_VIEW_CODE_PAGE
+    END
     MENUITEM "Open Root Folder\t\\",        IDM_OPEN_ROOT_FOLDER
     MENUITEM "Up One Level\tBackspace",     IDM_OPEN_PARENT_FOLDER
     MENUITEM "Folders History...\tAlt+F12", IDM_FOLDERS_HISTORY
@@ -276,6 +280,13 @@ BEGIN
   IDS_COMBINE_SELECT_ONE_FILE  "Select only first part of split file"
   IDS_COMBINE_CANT_DETECT_SPLIT_FILE  "Cannot detect file as split file"
   IDS_COMBINE_CANT_FIND_MORE_THAN_ONE_PART  "Cannot find more than one part of split file"
+
+  IDS_CODE_PAGE_DEFAULT  "Default (Restore Default Behavior)"
+  IDS_CODE_PAGE_932      "932  shift_jis  Japanese"
+  IDS_CODE_PAGE_936      "936  gb2312  Simplified Chinese"
+  IDS_CODE_PAGE_949      "949  ks_c_5601-1987  Korean"
+  IDS_CODE_PAGE_950      "950  big5  Traditional Chinese"
+  IDS_CODE_PAGE_65001    "65001  utf-8"
 
 END
 

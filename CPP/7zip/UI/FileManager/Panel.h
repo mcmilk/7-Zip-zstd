@@ -701,6 +701,9 @@ public:
   bool IsArcFolder() const;
   bool IsHashFolder() const;
   
+  bool GetCodePage(UInt32 &codePage, bool &force) const;
+  void SetCodePage(UInt32 codePage, bool force);
+
   /*
     c:\Dir
     Computer\

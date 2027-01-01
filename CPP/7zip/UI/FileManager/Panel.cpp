@@ -856,6 +856,42 @@ bool CPanel::IsHashFolder() const
   return false;
 }
 
+bool CPanel::GetCodePage(UInt32 &codePage, bool &force) const
+{
+  if (!_folder)
+    return false;
+  CMyComPtr<IFolderSetCodePage> folderSetCodePage;
+  _folder.QueryInterface(IID_IFolderSetCodePage, &folderSetCodePage);
+  if (!folderSetCodePage)
+    return false;
+  Int32 forceInt = 0;
+  if (folderSetCodePage->GetCodePage(&codePage, &forceInt) != S_OK)
+    return false;
+  force = (forceInt != 0);
+  return true;
+}
+
+void CPanel::SetCodePage(UInt32 codePage, bool force)
+{
+  if (!_folder)
+    return;
+  CMyComPtr<IFolderSetCodePage> folderSetCodePage;
+  _folder.QueryInterface(IID_IFolderSetCodePage, &folderSetCodePage);
+  if (!folderSetCodePage)
+    return;
+
+  HRESULT res = folderSetCodePage->SetCodePage(codePage, force ? 1 : 0);
+  if (res != S_OK)
+  {
+    if (res != E_ABORT)
+      MessageBox_Error_HRESULT(res);
+    return;
+  }
+
+  // LoadFullPath();
+  RefreshListCtrl();
+}
+
 UString CPanel::GetFsPath() const
 {
   if (IsFSDrivesFolder() && !IsDeviceDrivesPrefix() && !IsSuperDrivesPrefix())

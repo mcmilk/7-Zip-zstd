@@ -564,6 +564,24 @@ Z7_IFACE_CONSTR_ARCHIVE(IArchiveKeepModeForNextOpen, 0x04)
 
 Z7_IFACE_CONSTR_ARCHIVE(IArchiveAllowTail, 0x05)
 
+/*
+  IArchiveSetCodePage changes only the code page state used for reading names.
+  It must not reset other archive handler properties or options.
+
+  SetCodePage(codePage, force):
+    force != 0 : use the supplied codePage.
+    force == 0 : restore the handler's default decoding behavior.
+
+  GetCodePage() returns the current override state. When force is zero,
+  codePage reports the handler's default code page and is not an override.
+*/
+
+#define Z7_IFACEM_IArchiveSetCodePage(x) \
+  x(SetCodePage(UInt32 codePage, Int32 force)) \
+  x(GetCodePage(UInt32 *codePage, Int32 *force))
+
+Z7_IFACE_CONSTR_ARCHIVE(IArchiveSetCodePage, 0x06)
+
 
 namespace NRequestMemoryUseFlags
 {
